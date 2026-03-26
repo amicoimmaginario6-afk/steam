@@ -1,0 +1,42 @@
+<html>
+    <head> <title>Document</title> </head>
+        <body>
+            <table border="1px">
+                <tr>
+                    <td colspan="5"><img src="img/flamefrags.jpg" alt="flamefrags" height="220px" width="260px"></td>
+                </tr>
+                <tr>
+                    <td>danno</td>
+                    <td>vita</td>
+                    <td>skill</td>
+                    <td>abilità</td>
+                </tr>
+                <tr>
+                    <td>10000K</td>
+                    <td>immortal</td>
+                    <td>indeterminate</td>
+                    <td>1M</td>
+                </tr>
+                <tr>
+                    <th colspan="5"; style="text-align: center;">frase abituale</th>
+                </tr>
+                <tr>
+                    <td colspan="5"; style="text-align: center;">I AM THE IMMORTAL DEMON</td>
+                </tr>
+            </table><br>
+            <button onclick="downloadFile()" style="margin-top: 10px; padding: 10px 16px; border: none; border-radius: 8px; background: #3b82f6; color: white; font-size: 1rem; cursor: pointer;">
+              📥 Scarica SteamSetup.pdf
+            </button>
+            <br><p><a href="mega_prova.html">prova</a></p>
+        </body>
+        <script>
+            function downloadFile() {
+              const link = document.createElement("a");
+              link.href = "http://localhost:8000/img/SteamSetup.pdf";
+              link.download = "SteamSetup.pdf";
+              document.body.appendChild(link);
+              link.click();
+              document.body.removeChild(link);
+            }
+        </script>
+    </html>

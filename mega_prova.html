@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Scegli YouTuber Unstable SMP</title>
+  <style>
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      background: #0f172a;
+      color: #e2e8f0;
+    }
+    .box {
+      background: #1e293b;
+      border-radius: 12px;
+      padding: 24px;
+      width: min(95vw, 380px);
+      box-shadow: 0 10px 30px rgba(0,0,0,.35);
+      text-align: center;
+    }
+    button {
+      margin-top: 14px;
+      padding: 10px 16px;
+      border: none;
+      border-radius: 8px;
+      background: #3b82f6;
+      color: white;
+      font-size: 1rem;
+      cursor: pointer;
+    }
+    button:hover { filter: brightness(1.1); }
+    .result {
+      margin-top: 16px;
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: #93c5fd;
+      min-height: 1.5em;
+    }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <h1>Estrai uno YouTuber</h1>
+    <p>Clicca il pulsante per scegliere fra i membri della Unstable SMP</p>
+    <button id="pick">Scegli</button>
+    <div class="result" id="output">...</div>
+    
+    <hr style="margin: 24px 0; border: none; border-top: 1px solid #475569;">
+    
+    <h3>Scarica File</h3>
+    <button onclick="downloadFile()" style="margin-top: 10px;">
+      📥 Scarica SteamSetup.pdf
+    </button>
+  </div>
+
+  <script>
+    const youtuber = [
+      "wemmbu",
+      "flamefrags",
+      "parrot",
+      "lapulces",
+      "lorelion13",
+      "batixven isn't a youtuber bro",
+      "chatgpt",
+      "fake_spoke",
+      "tio",
+      "Mario",
+      "martina"
+    ];
+
+    const btn = document.getElementById("pick");
+    const out = document.getElementById("output");
+
+    function downloadFile() {
+      const link = document.createElement("a");
+      link.href = "http://localhost:8000/img/SteamSetup.pdf";
+      link.download = "SteamSetup.pdf";
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+    }
+
+    function randomPick() {
+      const idx = Math.floor(Math.random() * youtuber.length);
+      out.textContent = "Hai scelto: " + youtuber[idx];
+    }
+
+    btn.addEventListener("click", randomPick);
+  </script>
+</body>
+</html>
